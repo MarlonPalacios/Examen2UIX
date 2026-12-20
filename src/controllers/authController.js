@@ -55,7 +55,7 @@ export const logIn = async(req, res, next) => {
     const user = await User.findOne({ firebaseUid: data.localId });
     if (!user) throw new AppError(404, 'Este man no es de acá');
     const posts = await Post.find({authorId: { $in: [user.firebaseUid, user._id.toString()] },}).sort({ createdAt: -1 }).lean();
-    return res.status(200).json({email: user.email,nombre: user.nombre,apellido: user.apellido,posts,idToken: data.idToken,});
+    return res.status(200).json({email: user.email,nombre: user.nombre,apellido: user.apellido,posts});
   } catch (err) {
     return next(err);
   }

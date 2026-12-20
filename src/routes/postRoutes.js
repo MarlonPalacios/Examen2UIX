@@ -9,9 +9,9 @@ const postBodySchema = z.object({title: z.string().trim().min(1).max(150),conten
     authorId: z.string().trim().min(1).max(128),}).strict();
 const idParamsSchema = z.object({ id: objectId });
 
-router.POST('/createPost', validate({body: postBodySchema}), createPost);
+router.post('/createPost', validate({body: postBodySchema}), createPost);
 router.get('/listPost', listPost);
-router.PUT('/editPost/:id', validate({params: idParamsSchema, body: postBodySchema}), editPost);
-router.DELETE('/deletePost/:id', validate({params: idParamsSchema}),deletePost);
+router.put('/editPost/:id', validate({params: idParamsSchema, body: postBodySchema}), editPost);
+router.delete('/deletePost/:id', validate({params: idParamsSchema}),deletePost);
 
 export default router;

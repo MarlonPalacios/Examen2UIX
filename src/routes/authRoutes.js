@@ -9,10 +9,10 @@ const email = z.string().trim().toLowerCase().email().max(254);
 const nombreApellido = z.string().trim().min(1).max(60);
 const createUserSchema = z.object({email,password: z.string().min(6,'El Mínimo son 6 Caracteres').max(128,'El Máximo son 128 caracteres'), 
     nombre: nombreApellido, apellido: nombreApellido}).strict();
-const logInSchema = z.objet({email, password: z.string().min(1).max(128)},).strict();
+const logInSchema = z.object({email, password: z.string().min(1).max(128)}).strict();
 
-router.POST('/createUser',validate({body: createUserSchema}), createUser);
-router.POST('/longIn', validate({ body: logInSchema}), logIn);
-router.POST('/logOut',logOut);
+router.post('/createUser',validate({body: createUserSchema}), createUser);
+router.post('/logIn', validate({ body: logInSchema}), logIn);
+router.post('/logOut',logOut);
 
 export default router;
